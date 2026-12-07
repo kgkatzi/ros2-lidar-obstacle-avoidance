@@ -6,8 +6,7 @@ The main focus is the software architecture: the obstacle avoidance controller i
 
 The controller implements fail-safe behavior, publishing zero velocity when sensor data is missing, stale, or invalid. The project includes unit, closed-loop, and integration tests.
 
-> **Project status:** The controller, lightweight simulator, and Gazebo simulation have been implemented and tested. See [docs/VERIFICATION_STATUS.md](docs/VERIFICATION_STATUS.md) for the verification scope and results.
-
+> **Project status:** The controller, lightweight simulator, and Gazebo simulation have been implemented and tested. 
 ## Features
 
 - LiDAR-based obstacle avoidance state machine: `CRUISING → TURNING → CRUISING`, with `BLOCKED`, `NO_DATA`, and `INVALID_DATA` states.
@@ -79,7 +78,6 @@ ros2-lidar-obstacle-avoidance/
 ├── docs/
 │   ├── ARCHITECTURE.md
 │   ├── DOCKER_DATA_ROOT.md
-│   └── VERIFICATION_STATUS.md
 └── src/
     ├── ar_interfaces/
     ├── ar_controller/
