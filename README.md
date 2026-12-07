@@ -22,6 +22,10 @@ The controller implements fail-safe behavior, publishing zero velocity when sens
 - RViz2 visualization for RobotModel, LaserScan, Odometry, and TF.
 - Docker-based development environment with X11 support.
 
+## Obstacle Avoidance Demo
+
+![Obstacle avoidance demonstration](docs/images/obstacle-avoidance.gif)
+
 ## Architecture
 
 ```text
