@@ -47,6 +47,10 @@ TF: odom → base_link → lidar_link
 
 For the complete architecture, state machine, topics, QoS settings, coordinate frames, parameters, and testing strategy, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
+## Simulation
+
+![Robot simulation in Gazebo](docs/images/robot-gazebo.png)
+
 ## Technology Stack
 
 - Ubuntu 22.04
