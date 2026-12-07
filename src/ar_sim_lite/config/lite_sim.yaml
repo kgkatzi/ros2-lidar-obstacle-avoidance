@@ -1,0 +1,31 @@
+# Parameters of the lightweight simulator (node name: lite_sim).
+# The world below MUST match src/ar_bringup/worlds/obstacle_world.sdf
+# (verified by src/ar_bringup/test/test_world_consistency.py).
+# Arrays must contain floats only (write 3.0, not 3).
+lite_sim:
+  ros__parameters:
+    arena: [-5.0, -5.0, 5.0, 5.0]               # inner free area [xmin, ymin, xmax, ymax]
+    circles: [3.0, -2.5, 0.5,                   # cylinders: x, y, radius
+              -3.5, 2.5, 0.4,
+              0.0, -0.5, 0.35]
+    boxes: [1.5, 1.0, 2.5, 2.0,                 # boxes: xmin, ymin, xmax, ymax
+            -2.4, -2.0, -1.6, 0.0,
+            -1.5, 3.35, 1.5, 3.65]
+    initial_pose: [-4.0, -1.0, 0.0]             # x, y, yaw in the world
+    robot_radius: 0.25
+    wheel_radius: 0.08
+    wheel_separation: 0.32
+    max_linear_accel: 1.0
+    max_angular_accel: 3.0
+    cmd_vel_timeout: 0.5
+    physics_rate_hz: 50.0
+    scan_rate_hz: 10.0
+    scan_samples: 360
+    scan_range_min: 0.12
+    scan_range_max: 10.0
+    scan_noise_stddev: 0.0
+    scan_dropout_probability: 0.0
+    random_seed: 1
+    odom_frame: odom
+    base_frame: base_link
+    lidar_frame: lidar_link

@@ -1,0 +1,23 @@
+# Parameters of the obstacle avoidance node (node name: obstacle_avoidance).
+# NOTE: every value must be written as a floating point number (0.30, 3.0 - never "3"),
+# otherwise ROS 2 rejects it because the parameters are declared as doubles.
+# Defaults are tuned for the 0.25 m radius robot of this project (see docs/ARCHITECTURE.md).
+obstacle_avoidance:
+  ros__parameters:
+    control_rate_hz: 20.0
+    linear_speed: 0.30
+    angular_speed: 0.80
+    safe_distance: 0.60
+    slow_down_distance: 1.30
+    emergency_distance: 0.32
+    min_speed_ratio: 0.25
+    min_detection_distance: 0.10
+    front_half_angle_deg: 35.0
+    corridor_half_width: 0.35
+    side_sector_max_deg: 100.0
+    clearance_cap: 3.0
+    clear_margin: 0.20
+    min_valid_ratio: 0.30
+    scan_timeout: 0.50
+    turn_timeout: 5.0
+    blocked_retry_period: 5.0

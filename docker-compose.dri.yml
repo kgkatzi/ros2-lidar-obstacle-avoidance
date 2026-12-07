@@ -1,0 +1,8 @@
+# Hardware-accelerated rendering through Mesa for Intel / AMD (and nouveau) GPUs.
+services:
+  ros:
+    devices:
+      - /dev/dri:/dev/dri
+    group_add:
+      - "${VIDEO_GID:-44}"
+      - "${RENDER_GID:-109}"

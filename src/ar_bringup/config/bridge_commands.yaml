@@ -1,0 +1,6 @@
+# ros_gz_bridge (Humble / Gazebo Fortress): ROS 2 -> Gazebo, velocity commands only.
+- ros_topic_name: "/cmd_vel"
+  gz_topic_name: "/model/ar_robot/cmd_vel"
+  ros_type_name: "geometry_msgs/msg/Twist"
+  gz_type_name: "ignition.msgs.Twist"
+  direction: ROS_TO_GZ

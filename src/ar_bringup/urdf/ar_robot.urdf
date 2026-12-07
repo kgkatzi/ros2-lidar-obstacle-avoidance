@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<!-- Robot description used by robot_state_publisher (TF + RViz RobotModel).
+     The Gazebo model in worlds/obstacle_world.sdf describes the same robot; joint names and
+     dimensions are checked for consistency by test/test_world_consistency.py.
+     Frames: base_link (centre of the wheel axle), lidar_link (LiDAR, x forward), wheels, caster. -->
+<robot name="ar_robot">
+  <material name="body"><color rgba="0.15 0.45 0.80 1.0"/></material>
+  <material name="dark"><color rgba="0.12 0.12 0.12 1.0"/></material>
+  <material name="lidar"><color rgba="0.90 0.20 0.20 1.0"/></material>
+
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0.02" rpy="0 0 0"/>
+      <geometry><box size="0.40 0.28 0.10"/></geometry>
+      <material name="body"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.15 0 -0.04" rpy="0 0 0"/>
+      <geometry><sphere radius="0.04"/></geometry>
+      <material name="dark"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.02" rpy="0 0 0"/>
+      <geometry><box size="0.40 0.28 0.10"/></geometry>
+    </collision>
+  </link>
+    <visual>
+      <origin xyz="0.15 0 -0.04" rpy="0 0 0"/>
+      <geometry><sphere radius="0.04"/></geometry>
+      <material name="dark"/>
+    </visual>
+  <link name="left_wheel_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5707963 0 0"/>
+      <geometry><cylinder radius="0.08" length="0.04"/></geometry>
+      <material name="dark"/>
+    </visual>
+  </link>
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="left_wheel_link"/>
+    <origin xyz="0 0.16 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <link name="right_wheel_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5707963 0 0"/>
+      <geometry><cylinder radius="0.08" length="0.04"/></geometry>
+      <material name="dark"/>
+    </visual>
+  </link>
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="right_wheel_link"/>
+    <origin xyz="0 -0.16 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <link name="lidar_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.04" length="0.05"/></geometry>
+      <material name="lidar"/>
+    </visual>
+  </link>
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+    <origin xyz="0 0 0.095" rpy="0 0 0"/>
+  </joint>
+</robot>
